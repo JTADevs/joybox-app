@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JoyBox – gry imprezowe</title>
+  <meta name="description" content="Na każdą niezręczną ciszę jest gra. Ponad 20 gier imprezowych w jednej apce: Mafia, Kalambury, Quiz Arena i więcej.">
+  <meta name="theme-color" content="#1b0b3f">
+  <meta property="og:title" content="JoyBox – gry imprezowe">
+  <meta property="og:description" content="Na każdą niezręczną ciszę jest gra. Pobierz z App Store albo Google Play.">
+  <meta property="og:image" content="https://jtadevs.github.io/joybox-app/icon.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { --bg1: #1b0b3f; --bg2: #3a1677; --ink: #ffffff; --soft: #d9ccff; --accent: #ffcf3f; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 207, 63, .35) 0 3px, transparent 4px),
+        radial-gradient(circle at 82% 12%, rgba(255, 92, 168, .45) 0 4px, transparent 5px),
+        radial-gradient(circle at 70% 78%, rgba(90, 220, 255, .4) 0 3px, transparent 4px),
+        radial-gradient(circle at 25% 85%, rgba(140, 255, 120, .35) 0 4px, transparent 5px),
+        radial-gradient(circle at 90% 55%, rgba(255, 207, 63, .3) 0 3px, transparent 4px),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      background-attachment: fixed;
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px 16px;
+    }
+    main { width: 100%; max-width: 420px; text-align: center; }
+    .icon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
+    h1 { font-size: 28px; line-height: 1.2; margin: 22px 0 8px; }
+    .tag { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+    .tag span { color: var(--accent); }
+    .lead { color: var(--soft); font-size: 16px; line-height: 1.45; margin: 0 0 28px; }
+    .stores { display: grid; gap: 12px; }
+    .btn {
+      display: block; padding: 16px 18px; border-radius: 14px; text-decoration: none;
+      background: #000; color: #fff; border: 1px solid rgba(255, 255, 255, .25);
+      font-size: 18px; font-weight: 700;
+    }
+    .btn small { display: block; font-size: 12px; font-weight: 500; opacity: .75; margin-bottom: 2px; }
+    .btn:focus-visible, .btn:hover { border-color: var(--accent); }
+    .note { color: var(--soft); font-size: 13px; margin-top: 22px; }
+    footer { color: rgba(217, 204, 255, .6); font-size: 12px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="icon" src="icon.png" alt="Ikona aplikacji JoyBox" width="128" height="128">
+    <h1>JoyBox – gry imprezowe</h1>
+    <p class="tag">Na każdą niezręczną ciszę <span>jest gra.</span></p>
+    <p class="lead">Ponad 20 gier imprezowych w jednej apce: Mafia, Kalambury, Quiz Arena, Gorący Ziemniak i więcej. Gorący Ziemniak i Quiz Arena za darmo.</p>
+    <div class="stores">
+      <a class="btn" id="ios" href="https://apps.apple.com/pl/app/joybox/id6769308671"><small>Pobierz z</small>App Store</a>
+      <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.jtadevs.joybox"><small>Pobierz z</small>Google Play</a>
+    </div>
+    <p class="note" id="note">Na telefonie otworzymy od razu właściwy sklep.</p>
+    <footer>JTA DEVS sp. z o.o.</footer>
+  </main>
+  <script>
+    // Źródło ruchu z adresu, np. ?src=instagram (domyślnie tiktok): trafia do linków kampanii w obu sklepach.
+    (function () {
+      var src = (new URLSearchParams(location.search).get("src") || "tiktok").replace(/[^a-z0-9_-]/gi, "").slice(0, 30) || "tiktok";
+      var ios = "https://apps.apple.com/pl/app/joybox/id6769308671?ct=" + src + "_bio";
+      var android = "https://play.google.com/store/apps/details?id=com.jtadevs.joybox&referrer=" +
+        encodeURIComponent("utm_source=" + src + "&utm_medium=bio&utm_campaign=profil");
+      document.getElementById("ios").href = ios;
+      document.getElementById("android").href = android;
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      if (isIOS || isAndroid) {
+        setTimeout(function () { location.href = isIOS ? ios : android; }, 400);
+      } else {
+        document.getElementById("note").textContent = "Wybierz swój sklep.";
+      }
+    })();
+  </script>
+</body>
+</html>
